@@ -3,8 +3,11 @@
 //! registrars and between RIRs.
 
 pub mod bootstrap;
+pub mod lookup;
 pub mod query;
+pub mod rdap;
 pub mod whois;
 
 pub use bootstrap::Bootstrap;
+pub use lookup::{Answer, Error, Lookup, Mode, Options, Report, TldCache};
 pub use query::{Kind, Query};
