@@ -2,5 +2,60 @@
 name = "whois-rs"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+description = "whois client for domains, IP addresses and AS numbers, with RDAP lookups and referral following."
+authors = ["Rangertaha"]
+readme = "README.md"
+repository = "https://github.com/rangertaha/whois-rs"
+homepage = "https://rangertaha.github.io/whois-rs/"
+keywords = ["whois", "rdap", "domain", "network", "cli"]
+categories = ["command-line-utilities", "network-programming"]
+exclude = ["docs/", "scripts/", ".github/", "tests/fixtures/"]
+
+[[bin]]
+name = "whois-rs"
+path = "src/main.rs"
 
 [dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+clap_complete = "4"
+clap_mangen = "0.3"
+idna = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots", "gzip"] }
+
+[dev-dependencies]
+assert_cmd = "2"
+predicates = "3"
+
+[package.metadata.deb]
+maintainer = "Rangertaha"
+copyright = "2026 Rangertaha"
+license-file = ["LICENSE", "0"]
+section = "net"
+priority = "optional"
+extended-description = "Looks up domains, IPv4 and IPv6 addresses and AS numbers. Asks the registry's RDAP service first, using IANA's bootstrap files, and falls back to port 43 whois, following referrals from thin registries to registrars and between RIRs. Takes the common whois options, passes RIPE query flags through, and prints plain text or JSON."
+assets = [
+    ["target/release/whois-rs", "usr/bin/", "755"],
+    ["README.md", "usr/share/doc/whois-rs/README.md", "644"],
+    ["LICENSE", "usr/share/doc/whois-rs/LICENSE", "644"],
+    ["target/dist/whois-rs.1", "usr/share/man/man1/whois-rs.1", "644"],
+    ["target/dist/whois-rs.bash", "usr/share/bash-completion/completions/whois-rs", "644"],
+    ["target/dist/_whois-rs", "usr/share/zsh/vendor-completions/_whois-rs", "644"],
+    ["target/dist/whois-rs.fish", "usr/share/fish/vendor_completions.d/whois-rs.fish", "644"],
+]
+
+[package.metadata.generate-rpm]
+assets = [
+    { source = "target/release/whois-rs", dest = "/usr/bin/whois-rs", mode = "755" },
+    { source = "README.md", dest = "/usr/share/doc/whois-rs/README.md", mode = "644" },
+    { source = "LICENSE", dest = "/usr/share/doc/whois-rs/LICENSE", mode = "644" },
+    { source = "target/dist/whois-rs.1", dest = "/usr/share/man/man1/whois-rs.1", mode = "644" },
+    { source = "target/dist/whois-rs.bash", dest = "/usr/share/bash-completion/completions/whois-rs", mode = "644" },
+    { source = "target/dist/_whois-rs", dest = "/usr/share/zsh/site-functions/_whois-rs", mode = "644" },
+    { source = "target/dist/whois-rs.fish", dest = "/usr/share/fish/vendor_completions.d/whois-rs.fish", mode = "644" },
+]
