@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>whois-rs</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 820px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #222; }
+  code, pre { font-family: ui-monospace, monospace; }
+  pre { background: #f4f4f4; padding: 0.8rem; overflow-x: auto; border-radius: 4px; }
+  img { max-width: 100%; border-radius: 6px; }
+  .badges img { height: 20px; vertical-align: middle; margin: 2px; border-radius: 0; }
+  table { border-collapse: collapse; }
+  td { padding: 4px; vertical-align: top; }
+  h2 { margin-top: 2rem; }
+</style>
+</head>
+<body>
+<h1>whois-rs</h1>
+<p class="badges">
+<a href="https://github.com/rangertaha/whois-rs/actions/workflows/release.yml"><img src="https://github.com/rangertaha/whois-rs/actions/workflows/release.yml/badge.svg" alt="Build"></a>
+<a href="https://rangertaha.github.io/whois-rs/"><img src="https://img.shields.io/endpoint?url=https://rangertaha.github.io/whois-rs/coverage.json" alt="Coverage"></a>
+<a href="https://github.com/rangertaha/whois-rs/releases/latest"><img src="https://img.shields.io/github/v/release/rangertaha/whois-rs" alt="Release"></a>
+<a href="https://crates.io/crates/whois-rs"><img src="https://img.shields.io/crates/v/whois-rs.svg" alt="crates.io"></a>
+<a href="https://rangertaha.github.io/whois-rs/"><img src="https://img.shields.io/badge/docs-site-blue.svg" alt="Docs"></a>
+<a href="https://github.com/rangertaha/whois-rs/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+<a href="https://www.rust-lang.org"><img src="https://img.shields.io/badge/rust-1.88%2B-orange.svg" alt="Rust 1.88+"></a>
+<a href="https://deps.rs/repo/github/rangertaha/whois-rs"><img src="https://deps.rs/repo/github/rangertaha/whois-rs/status.svg" alt="Dependencies"></a>
+<a href="https://github.com/rangertaha/whois-rs/releases"><img src="https://img.shields.io/github/downloads/rangertaha/whois-rs/total" alt="Downloads"></a>
+<a href="https://github.com/rangertaha/whois-rs/stargazers"><img src="https://img.shields.io/github/stars/rangertaha/whois-rs" alt="Stars"></a>
+</p>
+
+<p>A whois client for domains, IP addresses and AS numbers. It asks the
+registry's RDAP service first, found through IANA's bootstrap files, and falls
+back to port 43 whois when there is none or it fails, following referrals from
+thin registries to registrars and between RIRs. It takes the command line of
+the Debian whois client and prints plain text or JSON.</p>
+
+<img src="images/example.png" alt="whois-rs looking up example.com">
+
+<h2>Install</h2>
+<p>From the <a href="https://github.com/rangertaha/whois-rs/releases">Releases</a> page, for x86_64 or aarch64 (static binaries):</p>
+<pre>sudo dpkg -i whois-rs_0.1.0-1_amd64.deb      # or _arm64.deb
+sudo rpm -i whois-rs-0.1.0-1.x86_64.rpm      # or .aarch64.rpm</pre>
+<p>From crates.io or source:</p>
+<pre>cargo install whois-rs
+# or
+git clone https://github.com/rangertaha/whois-rs &amp;&amp; cd whois-rs &amp;&amp; cargo build --release</pre>
+
+<h2>Usage</h2>
+<pre>$ whois-rs -H 8.8.8.8
+Net Range:               8.8.8.0 - 8.8.8.255
+CIDR:                    8.8.8.0/24
+Net Name:                GOGL
+...
+
+$ whois-rs --no-rdap --verbose example.com    # port 43, servers asked on stderr
+$ whois-rs --json AS15169                      # RDAP answers as JSON
+$ whois-rs -r -T inetnum 193.0.6.139          # RIPE flags, sent over whois
+$ whois-rs -h whois.ripe.net -- -B AS3333     # one server, query as typed
+$ whois-rs --refresh                          # current IANA bootstrap files</pre>
+<p>Exit status: 0 when an answer was printed, 1 when the registry has no such
+object, 2 when a server could not be reached or no server is known, 64 for a
+usage error.</p>
+
+<h2>Compared with whois</h2>
+<p>A clean-room reimplementation, written from RFC 3912, the RDAP RFCs, IANA's
+published data and the whois man page rather than the original source. It takes
+-h, -p, -I, -H, --verbose, --no-recursion, the RIPE query flags, WHOIS_OPTIONS
+and WHOIS_SERVER. Over port 43 (--no-rdap) its output matches /usr/bin/whois
+byte for byte for example.com, 8.8.8.8 and AS15169. Unlike whois it asks RDAP
+first, learns TLD servers from whois.iana.org instead of a built-in list, does
+not read /etc/whois.conf, and exits with 1 when there is no match.</p>
+
+<p>Source, changelog and issues are on
+<a href="https://github.com/rangertaha/whois-rs">GitHub</a>.</p>
+</body>
+</html>
