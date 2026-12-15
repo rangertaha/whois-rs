@@ -4,6 +4,7 @@
 
 pub mod bootstrap;
 pub mod query;
+pub mod whois;
 
 pub use bootstrap::Bootstrap;
 pub use query::{Kind, Query};
