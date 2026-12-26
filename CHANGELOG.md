@@ -38,5 +38,5 @@ All notable changes to this project are kept here. The format follows
 - Tests against saved answers and local mock whois and RDAP servers, and
   ignored live tests and a side-by-side comparison with /usr/bin/whois.
 
-[Unreleased]: https://github.com/rangertaha/whois-rs/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/rangertaha/whois-rs/releases/tag/v0.1.0
+[Unreleased]: https://github.com/rangertaha/whois-rs/commits/main
+[0.1.0]: https://crates.io/crates/whois-rs-cli/0.1.0

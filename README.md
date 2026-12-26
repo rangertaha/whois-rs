@@ -1,14 +1,12 @@
 # whois-rs
 
 [![Build](https://github.com/rangertaha/whois-rs/actions/workflows/release.yml/badge.svg)](https://github.com/rangertaha/whois-rs/actions/workflows/release.yml)
-[![Coverage](https://img.shields.io/endpoint?url=https://rangertaha.github.io/whois-rs/coverage.json)](https://rangertaha.github.io/whois-rs/)
-[![Release](https://img.shields.io/github/v/release/rangertaha/whois-rs)](https://github.com/rangertaha/whois-rs/releases/latest)
 [![crates.io](https://img.shields.io/crates/v/whois-rs-cli.svg)](https://crates.io/crates/whois-rs-cli)
-[![Docs](https://img.shields.io/badge/docs-site-blue.svg)](https://rangertaha.github.io/whois-rs/)
+[![Docs](https://img.shields.io/badge/docs-guide-blue.svg)](docs/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg)](https://www.rust-lang.org)
 [![Dependencies](https://deps.rs/repo/github/rangertaha/whois-rs/status.svg)](https://deps.rs/repo/github/rangertaha/whois-rs)
-[![Downloads](https://img.shields.io/github/downloads/rangertaha/whois-rs/total)](https://github.com/rangertaha/whois-rs/releases)
+[![Downloads](https://img.shields.io/crates/d/whois-rs-cli.svg)](https://crates.io/crates/whois-rs-cli)
 [![Stars](https://img.shields.io/github/stars/rangertaha/whois-rs)](https://github.com/rangertaha/whois-rs/stargazers)
 
 A whois client for domains, IP addresses and AS numbers. It asks the
@@ -33,6 +31,14 @@ line of the Debian `whois` client (see [Compared with whois](#compared-with-whoi
 
 ## Installation
 
+From crates.io:
+
+```bash
+cargo install whois-rs-cli    # installs the command `whois-rs`
+```
+
+There is no GitHub release yet. Until there is one, build the packages below with `make deb rpm` (needs cargo-deb and cargo-generate-rpm).
+
 Download the `.deb`, `.rpm` or tarball for x86_64 or aarch64 from the
 [Releases](https://github.com/rangertaha/whois-rs/releases) page. All of them
 hold a static binary, so they install on any distribution release.
@@ -41,12 +47,6 @@ hold a static binary, so they install on any distribution release.
 sudo dpkg -i whois-rs_0.1.0-1_amd64.deb      # or _arm64.deb
 # or
 sudo rpm -i whois-rs-0.1.0-1.x86_64.rpm      # or .aarch64.rpm
-```
-
-From crates.io:
-
-```bash
-cargo install whois-rs-cli    # installs the command `whois-rs`
 ```
 
 From source:
