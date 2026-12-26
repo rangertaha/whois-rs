@@ -165,7 +165,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: crates-io
-      url: https://crates.io/crates/whois-rs
+      url: https://crates.io/crates/whois-rs-cli
     permissions:
       contents: read
       id-token: write

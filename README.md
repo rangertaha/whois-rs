@@ -3,7 +3,7 @@
 [![Build](https://github.com/rangertaha/whois-rs/actions/workflows/release.yml/badge.svg)](https://github.com/rangertaha/whois-rs/actions/workflows/release.yml)
 [![Coverage](https://img.shields.io/endpoint?url=https://rangertaha.github.io/whois-rs/coverage.json)](https://rangertaha.github.io/whois-rs/)
 [![Release](https://img.shields.io/github/v/release/rangertaha/whois-rs)](https://github.com/rangertaha/whois-rs/releases/latest)
-[![crates.io](https://img.shields.io/crates/v/whois-rs.svg)](https://crates.io/crates/whois-rs)
+[![crates.io](https://img.shields.io/crates/v/whois-rs-cli.svg)](https://crates.io/crates/whois-rs-cli)
 [![Docs](https://img.shields.io/badge/docs-site-blue.svg)](https://rangertaha.github.io/whois-rs/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg)](https://www.rust-lang.org)
@@ -46,7 +46,7 @@ sudo rpm -i whois-rs-0.1.0-1.x86_64.rpm      # or .aarch64.rpm
 From crates.io:
 
 ```bash
-cargo install whois-rs
+cargo install whois-rs-cli    # installs the command `whois-rs`
 ```
 
 From source:

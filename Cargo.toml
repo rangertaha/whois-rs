@@ -1,5 +1,6 @@
 [package]
-name = "whois-rs"
+# `whois-rs` is taken on crates.io; the command keeps that name.
+name = "whois-rs-cli"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
@@ -12,6 +13,10 @@ homepage = "https://rangertaha.github.io/whois-rs/"
 keywords = ["whois", "rdap", "domain", "network", "cli"]
 categories = ["command-line-utilities", "network-programming"]
 exclude = ["docs/", "scripts/", ".github/", "tests/fixtures/"]
+
+[lib]
+name = "whois_rs"
+path = "src/lib.rs"
 
 [[bin]]
 name = "whois-rs"
@@ -33,6 +38,7 @@ assert_cmd = "2"
 predicates = "3"
 
 [package.metadata.deb]
+name = "whois-rs"
 maintainer = "Rangertaha"
 copyright = "2026 Rangertaha"
 license-file = ["LICENSE", "0"]
@@ -50,6 +56,7 @@ assets = [
 ]
 
 [package.metadata.generate-rpm]
+name = "whois-rs"
 assets = [
     { source = "target/release/whois-rs", dest = "/usr/bin/whois-rs", mode = "755" },
     { source = "README.md", dest = "/usr/share/doc/whois-rs/README.md", mode = "644" },

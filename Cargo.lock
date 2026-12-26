@@ -817,7 +817,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "whois-rs"
+name = "whois-rs-cli"
 version = "0.1.0"
 dependencies = [
  "anyhow",
