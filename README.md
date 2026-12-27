@@ -3,7 +3,7 @@
 [![Build](https://github.com/rangertaha/whois-rs/actions/workflows/release.yml/badge.svg)](https://github.com/rangertaha/whois-rs/actions/workflows/release.yml)
 [![Release](https://img.shields.io/github/v/release/rangertaha/whois-rs)](https://github.com/rangertaha/whois-rs/releases/latest)
 [![crates.io](https://img.shields.io/crates/v/whois-rs-cli.svg)](https://crates.io/crates/whois-rs-cli)
-[![Docs](https://img.shields.io/badge/docs-guide-blue.svg)](docs/)
+[![Docs](https://img.shields.io/badge/docs-guide-blue.svg)](https://rangertaha.github.io/whois-rs/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg)](https://www.rust-lang.org)
 [![Dependencies](https://deps.rs/repo/github/rangertaha/whois-rs/status.svg)](https://deps.rs/repo/github/rangertaha/whois-rs)
@@ -181,8 +181,8 @@ Other differences:
 
 ## Documentation
 
-The docs site at https://rangertaha.github.io/whois-rs/ is published by the
-Pages workflow when it is run by hand. `whois-rs --help` and the man page
+The docs site is at
+https://rangertaha.github.io/whois-rs/. `whois-rs --help` and the man page
 in the packages list every option. See also
 [CONTRIBUTING.md](CONTRIBUTING.md) and the [CHANGELOG](CHANGELOG.md).
 
